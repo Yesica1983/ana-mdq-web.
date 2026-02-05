@@ -11,11 +11,10 @@ const GlobalStyles = createGlobalStyle`
     background-color: #050505;
     color: white;
     font-family: 'Orbitron', sans-serif;
-    overflow: hidden; /* Evita scroll innecesario */
+    overflow-x: hidden;
   }
 `;
 
-// Animación para las partículas
 const moveParticles = keyframes`
   from { transform: translateY(0px); opacity: 0.5; }
   to { transform: translateY(-100vh); opacity: 0; }
@@ -32,7 +31,6 @@ const MainContainer = styled(motion.div)`
   position: relative;
 `;
 
-// Contenedor de las partículas
 const ParticleField = styled.div`
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
@@ -107,6 +105,8 @@ const CtaButton = styled(motion.button)`
   text-transform: uppercase;
   letter-spacing: 2px;
   box-shadow: 0 4px 15px rgba(0, 255, 204, 0.3);
+  text-decoration: none;
+  display: block;
 `;
 
 function App() {
@@ -114,7 +114,6 @@ function App() {
   const [nuevaMeta, setNuevaMeta] = useState('');
   const [showModal, setShowModal] = useState(false);
 
-  // Tus links configurados
   const redes = {
     whatsapp: "https://wa.me/5492236683498?text=%C2%A1Hola%20Yesica%21%20Vi%20tu%20portfolio%20Ana%20MDQ%20Dev%20y%20me%20gustar%C3%ADa%20impulsar%20un%20proyecto%20con%20vos.",
     github: "https://github.com/Yesica1983",
@@ -137,7 +136,6 @@ function App() {
     <>
       <GlobalStyles />
       <MainContainer initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-        {/* Generamos 20 partículas aleatorias */}
         <ParticleField>
           {[...Array(20)].map((_, i) => (
             <Particle
@@ -154,7 +152,15 @@ function App() {
         <Card initial={{ scale: 0.9 }} animate={{ scale: 1 }}>
           <div style={{ fontSize: '50px', marginBottom: '10px' }}>⚡💻⚡</div>
           <h1 style={{ color: '#00ffcc', margin: '0', fontSize: '30px' }}>ANA MDQ DEV</h1>
-          <p style={{ color: '#ff00ff', letterSpacing: '4px', fontSize: '11px', marginBottom: '30px' }}>REACT & PYTHON SPECIALIST</p>
+          <p style={{ color: '#ff00ff', letterSpacing: '4px', fontSize: '11px', marginBottom: '20px' }}>REACT & PYTHON SPECIALIST</p>
+          
+          {/* ICONOS SOCIALES SIEMPRE VISIBLES */}
+          <div style={{ marginBottom: '30px', display: 'flex', justifyContent: 'center', gap: '25px' }}>
+            <SocialIconLink href={redes.whatsapp} target="_blank"><FaWhatsapp /></SocialIconLink>
+            <SocialIconLink href={redes.instagram} target="_blank"><FaInstagram /></SocialIconLink>
+            <SocialIconLink href={redes.github} target="_blank"><FaGithub /></SocialIconLink>
+            <SocialIconLink href={redes.linkedin} target="_blank"><FaLinkedin /></SocialIconLink>
+          </div>
 
           <div style={{ background: 'rgba(0,0,0,0.4)', padding: '20px', borderRadius: '20px', border: '1px solid #333' }}>
             <h3 style={{ fontSize: '10px', color: '#888', marginBottom: '10px' }}>PLANIFICADOR 2026</h3>
@@ -182,40 +188,10 @@ function App() {
             as="a"
             href={redes.whatsapp}
             target="_blank"
-            style={{ textDecoration: 'none', display: 'block' }}
           >
             Enviar mensaje ahora
           </CtaButton>
-
-          <div style={{ marginTop: '30px', display: 'flex', justifyContent: 'center', gap: '22px' }}>
-            <SocialIconLink href={redes.whatsapp} target="_blank"><FaWhatsapp /></SocialIconLink>
-            <SocialIconLink href={redes.instagram} target="_blank"><FaInstagram /></SocialIconLink>
-            <SocialIconLink href={redes.github} target="_blank"><FaGithub /></SocialIconLink>
-            <SocialIconLink href={redes.linkedin} target="_blank"><FaLinkedin /></SocialIconLink>
-          </div>
         </Card>
-
-        <AnimatePresence>
-          {showModal && (
-            <motion.div
-              style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,0.95)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100 }}
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              onClick={() => setShowModal(false)}
-            >
-              <motion.div
-                style={{ background: '#0a0a0a', padding: '40px', borderRadius: '30px', border: '2px solid #ff00ff', maxWidth: '400px', textAlign: 'center' }}
-                onClick={e => e.stopPropagation()}
-                initial={{ scale: 0.5 }} animate={{ scale: 1 }} exit={{ scale: 0.5 }}
-              >
-                <h2 style={{ color: '#00ffcc' }}>¿TRABAJAMOS JUNTOS?</h2>
-                <p style={{ color: '#ccc' }}>Soy **Ana Mdq Dev**, transformo ideas en código sólido con React y Python.</p>
-                <CtaButton as="a" href={redes.whatsapp} target="_blank" style={{ textDecoration: 'none', display: 'block' }}>
-                  Hablemos por WhatsApp
-                </CtaButton>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </MainContainer>
     </>
   );
